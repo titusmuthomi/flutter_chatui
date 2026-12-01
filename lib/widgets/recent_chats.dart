@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:tito_chatui/shared/constants.dart';
 
 import '../models/message_model.dart';
+import '../screens/chat_screen.dart';
 
 class RecentChats extends StatelessWidget {
   const RecentChats({super.key});
@@ -24,7 +25,11 @@ class RecentChats extends StatelessWidget {
                 itemCount: chats.length,
                 itemBuilder: (BuildContext context, index) {
                   final Message chat = chats[index];
-                  return Container(
+                  return GestureDetector(
+                    key: ValueKey('chat_$index'),
+                    onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                        builder: (_) => ChatScreen(user: chat.sender))),
+                    child: Container(
                     margin: const EdgeInsets.only(
                         top: 5.0, bottom: 5.0, right: 20.0),
                     padding: const EdgeInsets.symmetric(
@@ -104,7 +109,7 @@ class RecentChats extends StatelessWidget {
                         )
                       ],
                     ),
-                  );
+                  ));
                 }),
           )),
     );

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tito_chatui/models/message_model.dart';
+import 'package:tito_chatui/screens/chat_screen.dart';
 
 class FavouriteContacts extends StatelessWidget {
   const FavouriteContacts({super.key});
@@ -39,8 +40,13 @@ class FavouriteContacts extends StatelessWidget {
               scrollDirection: Axis.horizontal,
               itemCount: favourites.length,
               itemBuilder: (BuildContext context, index) {
-                return Padding(
-                  padding: EdgeInsets.all(10.0),
+                final user = favourites[index];
+                return GestureDetector(
+                  key: ValueKey('favourite_${user.id}'),
+                  onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                      builder: (_) => ChatScreen(user: user))),
+                  child: Padding(
+                  padding: const EdgeInsets.all(10.0),
                   child: Column(
                     children: [
                       CircleAvatar(
@@ -59,7 +65,7 @@ class FavouriteContacts extends StatelessWidget {
                       ),
                     ],
                   ),
-                );
+                ));
               },
             ),
           )
