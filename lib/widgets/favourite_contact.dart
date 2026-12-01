@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/src/widgets/framework.dart';
-import 'package:flutter/src/widgets/placeholder.dart';
 import 'package:tito_chatui/models/message_model.dart';
 
 class FavouriteContacts extends StatelessWidget {
@@ -18,7 +16,7 @@ class FavouriteContacts extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 const Text(
-                  'Favourite Cotacts',
+                  'Favourite Contacts',
                   style: TextStyle(
                       color: Colors.blueGrey,
                       fontSize: 18.0,

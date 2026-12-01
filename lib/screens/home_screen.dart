@@ -15,7 +15,6 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
-    Size size = MediaQuery.of(context).size;
     return Scaffold(
       backgroundColor: Theme.of(context).primaryColor,
       appBar: AppBar(
@@ -42,7 +41,6 @@ class _HomeScreenState extends State<HomeScreen> {
           const CategorySelector(),
           Expanded(
             child: Container(
-              height: size.height - 200,
               decoration: BoxDecoration(
                   color: accentColor,
                   borderRadius: const BorderRadius.only(
@@ -50,7 +48,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       topRight: Radius.circular(30.0))),
               child: Column(children: [
                 const FavouriteContacts(),
-                RecentChats(),
+                const RecentChats(),
               ]),
             ),
           ),

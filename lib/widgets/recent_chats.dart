@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/src/widgets/framework.dart';
-import 'package:flutter/src/widgets/placeholder.dart';
 import 'package:tito_chatui/shared/constants.dart';
 
 import '../models/message_model.dart';
@@ -101,7 +99,7 @@ class RecentChats extends StatelessWidget {
                                       ),
                                     ),
                                   )
-                                : Text(''),
+                                : const SizedBox.shrink(),
                           ],
                         )
                       ],

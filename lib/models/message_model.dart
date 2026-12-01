@@ -20,7 +20,7 @@ class Message {
 final User currentUser =
     User(id: 0, name: 'Current user', imageUrl: 'assets/images/5495.jpg');
 
-// Users - Current User
+// Users
 
 final User doreen =
     User(id: 1, name: 'Doreen', imageUrl: 'assets/images/6520.jpg');
