@@ -8,7 +8,7 @@
 PRODUCT_NAME = tito_chatui
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.example.titoChatui
+PRODUCT_BUNDLE_IDENTIFIER = com.titusmuthomi.chatui
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2023 com.example. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2023 com.titusmuthomi. All rights reserved.

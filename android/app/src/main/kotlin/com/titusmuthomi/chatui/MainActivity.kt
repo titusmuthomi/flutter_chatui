@@ -1,4 +1,4 @@
-package com.example.tito_chatui
+package com.titusmuthomi.chatui
 
 import io.flutter.embedding.android.FlutterActivity
 

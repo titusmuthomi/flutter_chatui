@@ -59,8 +59,11 @@ blank-input handling, the empty state and `formatTime`.
   backend exists. Sent messages do not appear in the home chat list.
 - The category tabs (Online, Groups, Request) only change the highlight;
   there is no data to filter by.
-- Remaining `TODO` comments live only in generated platform boilerplate
-  (`android/app/build.gradle` application ID and release signing,
-  `linux/` and `windows/` `flutter/CMakeLists.txt`). They depend on the
-  owner's own app ID and signing keys, or on Flutter tooling, so they are left
-  as-is.
+- Release signing: set up `android/key.properties` (keyAlias, keyPassword,
+  storeFile, storePassword) with your own keystore; without it release builds
+  fall back to the debug key. The keystore is not in the repo.
+- The application ID / bundle ID is `com.titusmuthomi.chatui`; change it
+  consistently (Gradle, manifests, Kotlin package path, iOS/macOS project
+  settings, Linux `APPLICATION_ID`) if you publish under another identity.
+- Linux/Windows `flutter/CMakeLists.txt` keep upstream-generated TODO comments
+  about Flutter tooling layout; they are not project code and are left as is.
