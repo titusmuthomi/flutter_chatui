@@ -25,6 +25,24 @@ void main() {
     expect(find.text('Groups'), findsOneWidget);
   });
 
+  testWidgets('Search filters recent chats', (WidgetTester tester) async {
+    await tester.pumpWidget(const MyApp());
+    await tester.tap(find.byKey(const ValueKey('search_button')));
+    await tester.pump();
+    await tester.enterText(
+        find.byKey(const ValueKey('search_field')), 'zzzz-no-match');
+    await tester.pump();
+    expect(find.text('No chats found'), findsOneWidget);
+    expect(find.byKey(const ValueKey('chat_0')), findsNothing);
+  });
+
+  testWidgets('Menu button opens the drawer', (WidgetTester tester) async {
+    await tester.pumpWidget(const MyApp());
+    await tester.tap(find.byIcon(Icons.menu));
+    await tester.pumpAndSettle();
+    expect(find.text(currentUser.name), findsOneWidget);
+  });
+
   testWidgets('Tapping a recent chat opens that conversation',
       (WidgetTester tester) async {
     await tester.pumpWidget(const MyApp());

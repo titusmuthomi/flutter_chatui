@@ -12,6 +12,8 @@ A Flutter chat UI demo with a home screen and a working (local-only) chat screen
   timestamps, newest message pinned to the bottom, an empty state, and an
   input bar. Text is trimmed; blank input cannot be sent (the send button is
   disabled); the keyboard "send" action also works.
+- Search icon filters recent chats by name or text; the menu button opens a
+  drawer; the "more" button beside Favourite Contacts lists all favourites.
 - All data is in-memory sample data; nothing is persisted or sent anywhere.
 
 ## Project layout
@@ -44,3 +46,21 @@ flutter test
 Edit `lib/models/message_model.dart` to change contacts and sample chats, and
 `lib/shared/constants.dart` for colours. Avatars use the images in
 `assets/images/`.
+
+## Tests
+
+`flutter test` runs `test/widget_test.dart`: home screen, category taps,
+search, drawer, navigation from chats and favourites, sending messages,
+blank-input handling, the empty state and `formatTime`.
+
+## Known limitations
+
+- Data is static in-memory sample data; messages are lost on restart and no
+  backend exists. Sent messages do not appear in the home chat list.
+- The category tabs (Online, Groups, Request) only change the highlight;
+  there is no data to filter by.
+- Remaining `TODO` comments live only in generated platform boilerplate
+  (`android/app/build.gradle` application ID and release signing,
+  `linux/` and `windows/` `flutter/CMakeLists.txt`). They depend on the
+  owner's own app ID and signing keys, or on Flutter tooling, so they are left
+  as-is.

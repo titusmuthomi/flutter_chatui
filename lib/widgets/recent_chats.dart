@@ -5,10 +5,22 @@ import '../models/message_model.dart';
 import '../screens/chat_screen.dart';
 
 class RecentChats extends StatelessWidget {
-  const RecentChats({super.key});
+  const RecentChats({super.key, this.query = ''});
+
+  /// Case-insensitive filter on sender name or message text.
+  final String query;
 
   @override
   Widget build(BuildContext context) {
+    final String q = query.trim().toLowerCase();
+    // Keep original indices so tile keys stay stable while filtering.
+    final List<int> visible = [
+      for (int i = 0; i < chats.length; i++)
+        if (q.isEmpty ||
+            chats[i].sender.name.toLowerCase().contains(q) ||
+            chats[i].text.toLowerCase().contains(q))
+          i
+    ];
     return Expanded(
       child: Container(
           decoration: const BoxDecoration(
@@ -21,9 +33,14 @@ class RecentChats extends StatelessWidget {
               topLeft: Radius.circular(30.0),
               topRight: Radius.circular(30.0),
             ),
-            child: ListView.builder(
-                itemCount: chats.length,
-                itemBuilder: (BuildContext context, index) {
+            child: visible.isEmpty
+                ? const Center(
+                    child: Text('No chats found',
+                        style: TextStyle(color: Colors.blueGrey)))
+                : ListView.builder(
+                itemCount: visible.length,
+                itemBuilder: (BuildContext context, position) {
+                  final int index = visible[position];
                   final Message chat = chats[index];
                   return GestureDetector(
                     key: ValueKey('chat_$index'),

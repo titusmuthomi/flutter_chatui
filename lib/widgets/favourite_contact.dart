@@ -5,6 +5,30 @@ import 'package:tito_chatui/screens/chat_screen.dart';
 class FavouriteContacts extends StatelessWidget {
   const FavouriteContacts({super.key});
 
+  void _showAll(BuildContext context) {
+    showModalBottomSheet<void>(
+      context: context,
+      builder: (sheetContext) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          children: [
+            for (final user in favourites)
+              ListTile(
+                leading:
+                    CircleAvatar(backgroundImage: AssetImage(user.imageUrl)),
+                title: Text(user.name),
+                onTap: () {
+                  Navigator.of(sheetContext).pop();
+                  Navigator.of(context).push(MaterialPageRoute(
+                      builder: (_) => ChatScreen(user: user)));
+                },
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -25,7 +49,8 @@ class FavouriteContacts extends StatelessWidget {
                       letterSpacing: 1),
                 ),
                 IconButton(
-                  onPressed: () {},
+                  key: const ValueKey('favourites_more'),
+                  onPressed: () => _showAll(context),
                   icon: const Icon(Icons.more_horiz),
                   iconSize: 30.0,
                   color: Colors.blueGrey,
