@@ -1,6 +1,6 @@
 {
-    "name": "tito_chatui",
-    "short_name": "tito_chatui",
+    "name": "Chat UI",
+    "short_name": "Chat UI",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

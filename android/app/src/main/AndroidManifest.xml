@@ -1,7 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.example.tito_chatui">
+    package="com.titusmuthomi.chatui">
    <application
-        android:label="tito_chatui"
+        android:label="Chat UI"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

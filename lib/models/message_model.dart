@@ -13,6 +13,9 @@ class Message {
       required this.text,
       required this.isLiked,
       required this.unread});
+
+  /// Whether this message was written by the current user.
+  bool get isMe => sender.id == currentUser.id;
 }
 
 // YOU - Current User
@@ -20,7 +23,7 @@ class Message {
 final User currentUser =
     User(id: 0, name: 'Current user', imageUrl: 'assets/images/5495.jpg');
 
-// Users - Current User
+// Users
 
 final User doreen =
     User(id: 1, name: 'Doreen', imageUrl: 'assets/images/6520.jpg');
@@ -35,7 +38,7 @@ final User wesley =
     User(id: 4, name: 'Wesley', imageUrl: 'assets/images/5495.jpg');
 
 final User kevin =
-    User(id: 5, name: 'Kevin ', imageUrl: 'assets/images/6520.jpg');
+    User(id: 5, name: 'Kevin', imageUrl: 'assets/images/6520.jpg');
 
 // Favourite Contacts
 List<User> favourites = [harry, doreen, nicole, kevin, wesley];

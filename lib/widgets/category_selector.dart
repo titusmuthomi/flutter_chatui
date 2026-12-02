@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/src/widgets/framework.dart';
-import 'package:flutter/src/widgets/placeholder.dart';
 
 import '../shared/constants.dart';
 
@@ -26,7 +24,9 @@ class _CategorySelectorState extends State<CategorySelector> {
           itemBuilder: (BuildContext context, int index) {
             return GestureDetector(
               onTap: () {
-                selectedIndex = index;
+                setState(() {
+                  selectedIndex = index;
+                });
               },
               child: Padding(
                 padding: const EdgeInsets.symmetric(
